@@ -55,8 +55,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="bg-black text-white">
+    <html lang="en" className="ad" data-tint="cyan">
+      <body className="bg-ink text-fg">
         <NavBar />
         <div className="px-5 sm:px-[10%] md:px-[16%] lg:px-[20%] pt-20">
           {/* nested: the content pads a touch less than the nav (20px vs 24px), so it sits just

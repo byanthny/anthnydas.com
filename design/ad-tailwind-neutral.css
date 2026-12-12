@@ -1,0 +1,23 @@
+/*
+ * ad-tailwind-neutral.css v1: for a Tailwind v4 site built on Tailwind's neutral greys. It
+ * points neutral-50 … neutral-950 at ad.css's cool greys, so existing classes take the
+ * shared look without touching every page. Source: byanthny/anthnydas.com, design/. Load after
+ * ad-tailwind.css. New work uses the token names (text-muted, border-line) instead.
+ *
+ *   neutral-50/100/200 → fg     neutral-300 → body     neutral-400 → muted   neutral-500 → faint
+ *   neutral-600 → between faint and line-strong        neutral-700 → line-strong
+ *   neutral-800 → line          neutral-900 → raised   neutral-950 → panel
+ */
+@theme inline {
+  --color-neutral-50: var(--ad-fg);
+  --color-neutral-100: var(--ad-fg);
+  --color-neutral-200: var(--ad-fg);
+  --color-neutral-300: var(--ad-body);
+  --color-neutral-400: var(--ad-muted);
+  --color-neutral-500: var(--ad-faint);
+  --color-neutral-600: color-mix(in oklab, var(--ad-faint) 55%, var(--ad-line-strong));
+  --color-neutral-700: var(--ad-line-strong);
+  --color-neutral-800: var(--ad-line);
+  --color-neutral-900: var(--ad-raised);
+  --color-neutral-950: var(--ad-panel);
+}

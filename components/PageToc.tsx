@@ -56,7 +56,7 @@ const PageToc = () => {
       aria-label="on this page"
       className="fixed right-[3%] top-1/2 z-40 hidden w-36 -translate-y-1/2 xl:block"
     >
-      <p className="mb-2 text-sm text-neutral-500">on this page</p>
+      <p className="mb-2 text-sm text-faint">on this page</p>
       <ol className="space-y-1 text-sm">
         {sections.map((section) => (
           <li key={section.id}>
@@ -66,7 +66,7 @@ const PageToc = () => {
               className={
                 current === section.id
                   ? 'text-cyan-400'
-                  : 'text-neutral-400 hover:text-white'
+                  : 'text-muted hover:text-fg'
               }
             >
               {section.label}

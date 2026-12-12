@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" class="ad" data-tint="cyan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ad.css specimen</title>
+<link rel="stylesheet" href="./ad.css">
+<!-- open as specimen.html?tint=sky&theme=light to see a tint and light mode -->
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get("tint")) document.documentElement.dataset.tint = q.get("tint");
+  if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+</script>
+<style>
+  body { margin: 0; }
+  main { display: flex; flex-direction: column; gap: 40px; padding-bottom: 96px; }
+  section { display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 12px; }
+</style>
+</head>
+<body>
+<header class="ad-navbar">
+  <div class="ad-col">
+    <nav class="ad-nav" aria-label="site">
+      <a class="ad-nav__brand" href="#">anthony das</a>
+      <div class="ad-nav__links">
+        <a class="ad-nav__link" href="#" aria-current="page">index</a>
+        <a class="ad-nav__link" href="#">log</a>
+        <a class="ad-nav__link" href="#">resume</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="ad-col ad-under-nav">
+  <div class="ad-nested ad-stack" style="padding-top: 40px">
+    <nav class="ad-crumbs" aria-label="breadcrumbs"><a href="#">design</a><span>/</span><span>specimen</span></nav>
+    <h1 class="ad-display" style="margin: 0">every piece of ad.css</h1>
+    <p class="ad-lead" style="margin: 0; max-width: 40rem">a black page, cool greys, cyan links and one tint per site. this page uses the file as it ships.</p>
+    <span class="ad-meta">updated december 2026 · <a class="ad-link" href="#">copy as markdown</a></span>
+  </div>
+
+  <section class="ad-nested">
+    <h2 class="ad-heading" style="margin: 0">type</h2>
+    <span class="ad-title">title 30</span>
+    <span class="ad-heading">heading 24</span>
+    <span class="ad-lead">lead 18: plain words, one line per fact.</span>
+    <span>body 16: the reading size.</span>
+    <span class="ad-meta">meta 12 · 18 links · last save dec 4</span>
+    <span class="ad-label">label 12, lowercase</span>
+    <span class="ad-caps">caps 11 · on now</span>
+  </section>
+
+  <section class="ad-nested">
+    <h2 class="ad-heading" style="margin: 0">buttons, chips, badges</h2>
+    <div class="row">
+      <button class="ad-btn ad-btn--primary" type="button">save</button>
+      <button class="ad-btn" type="button">show all</button>
+      <button class="ad-btn ad-btn--solid" type="button">send</button>
+      <button class="ad-btn ad-btn--ghost" type="button">cancel</button>
+      <button class="ad-btn ad-btn--primary ad-btn--pill" type="button">Save</button>
+      <button class="ad-btn ad-btn--icon" type="button" aria-label="next">›</button>
+      <a class="ad-link" href="#">a link is always cyan</a>
+    </div>
+    <div class="row">
+      <button class="ad-chip" type="button" aria-pressed="true">all</button>
+      <button class="ad-chip" type="button" aria-pressed="false">nba</button>
+      <button class="ad-chip" type="button" aria-pressed="false">nfl</button>
+      <span class="ad-badge ad-badge--live"><span class="ad-dot ad-dot--live"></span>live</span>
+      <span class="ad-badge">final</span>
+      <span class="ad-badge ad-badge--tint ad-badge--pill">today</span>
+      <span class="ad-badge ad-badge--good">won</span>
+      <span class="ad-badge ad-badge--warn">late</span>
+      <span class="ad-status">[soon]</span>
+      <span class="ad-kbd">/</span>
+    </div>
+    <div class="ad-filters"><a class="ad-filter" href="#" aria-current="page">All</a><a class="ad-filter" href="#">NBA</a><a class="ad-filter" href="#">NFL</a><a class="ad-filter" href="#">F1</a></div>
+    <div class="ad-tabs" role="tablist"><button class="ad-tab" role="tab" aria-selected="true" type="button">go</button><button class="ad-tab" role="tab" aria-selected="false" type="button">rust</button><button class="ad-tab" role="tab" aria-selected="false" type="button">c</button></div>
+  </section>
+
+  <section class="ad-nested">
+    <h2 class="ad-heading" style="margin: 0">fields</h2>
+    <div class="row" style="flex-wrap: nowrap">
+      <label class="ad-field-label" for="q" style="position: absolute; left: -9999px">search</label>
+      <input class="ad-field" id="q" placeholder="search, or paste a link">
+      <span class="ad-kbd">/</span>
+    </div>
+    <div>
+      <label class="ad-field-label" for="t">what's wrong</label>
+      <textarea class="ad-field" id="t" rows="3">the cost table says n² for the worst case</textarea>
+      <p class="ad-hint" style="margin: 6px 0 0">filed as an issue in this site's repo. nothing about you is sent.</p>
+    </div>
+  </section>
+
+  <section class="ad-nested">
+    <h2 class="ad-heading" style="margin: 0">cards and tiles</h2>
+    <div class="ad-tiles">
+      <div class="ad-tile"><span class="ad-tile__label">tank age</span><span class="ad-tile__value">2y 5m</span><span class="ad-tile__sub">since may 2024</span></div>
+      <div class="ad-tile"><span class="ad-tile__label">next up</span><span class="ad-tile__value">7:00 pm</span><span class="ad-tile__sub">nyk @ orl</span></div>
+      <div class="ad-tile"><span class="ad-tile__label">reading list</span><span class="ad-tile__value">3</span><span class="ad-tile__sub">oldest 9 days</span></div>
+    </div>
+    <div class="two">
+      <div class="ad-card">
+        <div class="ad-card__head"><h3 class="ad-card__title">reading list</h3><a class="ad-link ad-meta" href="#">show all</a></div>
+        <div>
+          <a class="ad-row" href="#"><span class="ad-thumb">S</span><span class="ad-row__title">why sqlite uses bytecode</span><span class="ad-row__meta">sqlite.org</span><span class="ad-row__action">done</span></a>
+          <a class="ad-row" href="#"><span class="ad-thumb">D</span><span class="ad-row__title">intersection observer</span><span class="ad-row__meta">developer.mozilla.org</span><span class="ad-row__action">done</span></a>
+          <a class="ad-row" href="#"><span class="ad-thumb">S</span><span class="ad-row__title">the food lab's best chili</span><span class="ad-row__meta">seriouseats.com</span><span class="ad-row__action">done</span></a>
+        </div>
+      </div>
+      <div class="ad-card ad-card--feature">
+        <div class="ad-card__head"><span class="ad-caps"><span class="ad-dot ad-dot--live"></span> live · 8:41 · 3rd</span><span class="ad-meta">CBS</span></div>
+        <div class="ad-card__head" style="align-items: center"><span><span class="ad-dot" style="--ad-dot: #4b92db"></span> Titans</span><span class="ad-title ad-num" style="color: var(--ad-white)">10–17</span><span>Jaguars <span class="ad-dot" style="--ad-dot: #006778"></span></span></div>
+        <div class="ad-progress" style="--ad-value: 0.74" role="img" aria-label="Jaguars 74% to win"></div>
+        <span class="ad-meta">Jaguars 74% to win</span>
+        <div class="row"><a class="ad-btn ad-btn--primary" href="#">Open live</a><a class="ad-btn" href="#">Today's games</a></div>
+      </div>
+      <div class="ad-card ad-card--feature" data-tint="shrimp">
+        <div class="ad-card__head"><span class="ad-caps">daily pick</span><span class="ad-meta">4 in a row</span></div>
+        <div class="two" style="grid-template-columns: 1fr 1fr; gap: 8px">
+          <button class="ad-choice" type="button" aria-pressed="false"><span class="ad-dot" style="--ad-dot: #98002e"></span>MIA</button>
+          <button class="ad-choice" type="button" aria-pressed="true"><span class="ad-dot" style="--ad-dot: #0077c0"></span>ORL</button>
+        </div>
+        <div class="row"><span class="ad-stepper"><button type="button" aria-label="less">−</button>6<button type="button" aria-label="more">+</button></span><button class="ad-btn ad-btn--primary ad-btn--pill" type="button">Save</button></div>
+      </div>
+      <div class="ad-card">
+        <h3 class="ad-card__title">after one pull, where does the old last item go?</h3>
+        <div class="row"><button class="ad-choice" type="button">the end</button><button class="ad-choice" type="button" aria-pressed="true" data-result="right">the top ✓</button><button class="ad-choice" type="button">a leaf</button></div>
+        <div class="ad-card__head"><span style="color: var(--ad-good)">right.</span><span class="ad-meta ad-num">2 of 3</span></div>
+      </div>
+    </div>
+    <div class="ad-callout">a callout is a panel with a hairline. no colored edge on one side.</div>
+  </section>
+
+  <section class="ad-nested">
+    <h2 class="ad-heading" style="margin: 0">lists</h2>
+    <div class="ad-section-head">november 2026</div>
+    <div>
+      <div class="ad-event"><span class="ad-event__time">1:00 PM</span><span>TEN 10–17 JAX <span class="ad-badge ad-badge--live">Live</span></span></div>
+      <div class="ad-event"><span class="ad-event__time">7:00 PM</span><span>NYK @ ORL <span class="ad-meta">FanDuel Sports FL</span></span></div>
+    </div>
+    <div>
+      <div class="ad-rank"><span class="ad-quiet">1</span><span style="color: var(--ad-white)">You</span><span>9–3</span><span class="ad-meta">1 to come</span></div>
+      <div class="ad-rank"><span class="ad-quiet">2</span><span style="color: var(--ad-white)">Sam</span><span>7–5</span><span class="ad-meta">1 to come</span></div>
+    </div>
+    <div class="ad-stack" style="gap: 8px">
+      <div class="ad-track"><span class="ad-span" style="--ad-from: 0; --ad-to: 0.42"></span></div>
+      <div class="ad-track"><span class="ad-span" style="--ad-from: 0.08; --ad-to: 0.68; --ad-dot: #f58426"></span></div>
+    </div>
+  </section>
+
+  <section class="ad-nested">
+    <h2 class="ad-heading" style="margin: 0">reading</h2>
+    <div class="two">
+      <nav class="ad-toc" aria-label="on this page"><span class="ad-label">on this page</span><a href="#">the idea</a><a href="#" aria-current="location">build the heap</a><a href="#">cost</a></nav>
+      <details class="ad-fold"><summary>show the answer</summary><p style="margin: 0">the top: it sinks from there.</p></details>
+    </div>
+    <div class="ad-code" data-wrap>
+      <div class="ad-code__head"><span>go</span><span>copy</span></div>
+      <pre>for 2*i+1 &lt; n {
+  c := 2*i + 1
+  if a[c] &lt; a[i] { break }
+}</pre>
+    </div>
+    <p style="margin: 0">start from the last parent and <mark class="ad-mark">sink</mark> each one.</p>
+  </section>
+
+  <section class="ad-nested">
+    <h2 class="ad-heading" style="margin: 0">sheet</h2>
+    <div class="ad-sheet" style="max-width: 26rem">
+      <span style="color: var(--ad-fg)">When do the Magic play next?</span>
+      <span>Tonight at 7:00 PM vs the Knicks.</span>
+    </div>
+  </section>
+</main>
+
+<nav class="ad-tabbar" aria-label="tabs"><a href="#" aria-current="page">Home</a><a href="#">Calendar</a><a href="#">Live</a><a href="#">Pick'em</a></nav>
+</body>
+</html>
