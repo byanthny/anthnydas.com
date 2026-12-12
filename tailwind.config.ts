@@ -8,6 +8,22 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // design/ad.css's tokens, so utilities follow light mode and the tint
+      colors: {
+        ink: "var(--ad-ink)",
+        panel: "var(--ad-panel)",
+        raised: "var(--ad-raised)",
+        line: "var(--ad-line)",
+        "line-strong": "var(--ad-line-strong)",
+        fg: "var(--ad-fg)",
+        body: "var(--ad-body)",
+        muted: "var(--ad-muted)",
+        faint: "var(--ad-faint)",
+        tint: "var(--ad-tint)",
+        wash: "var(--ad-wash)",
+        "tint-edge": "var(--ad-tint-edge)",
+        link: "var(--ad-link)",
+      },
       typography: {
         DEFAULT: {
           css: {

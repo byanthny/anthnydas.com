@@ -88,7 +88,7 @@ export default async function EntryPage({ params }: { params: Promise<{ slug: st
       />
       <article>
         <h1 className="text-4xl font-bold mb-2">{title}</h1>
-        <time className="text-neutral-400 text-sm" dateTime={date}>
+        <time className="text-muted text-sm" dateTime={date}>
           {date}
         </time>
         <div className="mt-8 pl-4 prose prose-invert prose-cyan prose-a:text-cyan-400 max-w-none">

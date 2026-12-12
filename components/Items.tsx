@@ -278,7 +278,7 @@ const Items = async () => {
                   </li>
                   <li>
                     notable work{" "}
-                    <span className="text-neutral-400">
+                    <span className="text-muted">
                       (the live sites have changed since my work there
                       <span className="hidden lg:[@media(hover:hover)]:inline">
                         ; hover a link to see them as i shipped them

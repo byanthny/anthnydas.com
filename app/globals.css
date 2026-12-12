@@ -1,3 +1,6 @@
+/* the shared look of tony's sites (design/README.md): tokens, light/dark, components */
+@import "../design/ad.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

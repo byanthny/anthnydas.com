@@ -1,0 +1,30 @@
+/*
+ * ad-tailwind.css v1: ad.css's tokens as Tailwind v4 utilities (bg-panel, text-muted, border-line,
+ * text-tint, outline-tint and the rest). Source: byanthny/anthnydas.com, design/ad-tailwind.css.
+ * Load it right after ad.css:
+ *   @import "tailwindcss";
+ *   @import "./ad.css";
+ *   @import "./ad-tailwind.css";
+ * `inline` keeps each utility pointing at the variable, so light mode and a nested data-tint follow.
+ */
+@theme inline {
+  --color-ink: var(--ad-ink);
+  --color-panel: var(--ad-panel);
+  --color-raised: var(--ad-raised);
+  --color-line: var(--ad-line);
+  --color-line-strong: var(--ad-line-strong);
+  --color-fg: var(--ad-fg);
+  --color-body: var(--ad-body);
+  --color-muted: var(--ad-muted);
+  --color-faint: var(--ad-faint);
+  --color-tint: var(--ad-tint);
+  --color-wash: var(--ad-wash);
+  --color-link: var(--ad-link);
+  --color-cyan: var(--ad-cyan);
+  --color-warn: var(--ad-amber);
+  --color-good: var(--ad-good);
+  --color-bad: var(--ad-bad);
+  --color-on-color: var(--ad-on-color);
+  --font-sans: var(--ad-font);
+  --font-mono: var(--ad-mono);
+}

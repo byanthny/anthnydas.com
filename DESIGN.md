@@ -1,16 +1,17 @@
 # DESIGN.md
 
-How anthnydas.com looks, written down so other sites (learning.anthnydas.com and whatever
-comes next) can point here instead of copying a design system. It describes the site as it
-is. When the site changes, this file changes in the same pull request.
+How anthnydas.com looks, written down so other sites can point here instead of copying a design
+system. It describes the site as it is. When the site changes, this file changes in the same pull
+request.
 
-Values are given as Tailwind v3 classes with their hex values, so a Tailwind v4 site or plain
-CSS can match them. Tailwind v4 moved its palette to oklch, so its `cyan-400` is close to
-`#22d3ee` but not the same. Use the hex when the match matters.
+The shared pieces live in [`design/`](./design): `ad.css` holds the tokens (dark, light and each
+site's tint) and the components every site copies. This file covers what is particular to
+anthnydas.com; `design/README.md` covers the shared rules. Values below are the `ad.css` tokens with their hex, and the Tailwind classes this site uses for
+them (`tailwind.config.ts` maps the tokens).
 
 ## The short version
 
-- Black page, white text, cyan links. One accent color and no gradients.
+- Black page, near-white text, cyan links, a nav glass tinted cyan. One accent color and no gradients.
 - Lowercase, plain copy, one line per fact.
 - System fonts and local images. Nothing loads from another origin except Vercel Analytics.
 - Everything works at 375px wide. Hover can add things, but nothing lives only behind a hover.
@@ -18,16 +19,20 @@ CSS can match them. Tailwind v4 moved its palette to oklch, so its `cyan-400` is
 
 ## Color
 
-| role | Tailwind | value | where |
+| role | token / class | value | where |
 | --- | --- | --- | --- |
-| page | `bg-black` | `#000000` | the body |
-| text | `text-white` | `#ffffff` | copy, the name |
-| link | `text-cyan-400` | `#22d3ee` | every link (set on `a` in `globals.css`), `summary` toggles, the current rail entry |
-| nav links | `text-neutral-300`, `hover:text-white` | `#d4d4d4` | the nav's right side |
-| quiet | `text-neutral-400` | `#a3a3a3` | asides in parentheses, dates, rail links, the share card's tagline |
-| quieter | `text-neutral-500` | `#737373` | small labels ("on this page") |
-| surface | `bg-neutral-900/50`, `bg-neutral-900/95` | `#171717` at 50% / 95% | the nav bar / hover cards |
-| outline | `border-neutral-700/50` | `#404040` at 50%, 1px | the nav bar and hover cards |
+| page | `ink`, `bg-ink` | `#000000` | the body |
+| text | `fg`, `text-fg` | `#ededed` | copy, the name |
+| link | `link`, `a` in `globals.css` | `#22d3ee` | every link, `summary` toggles, the current rail entry |
+| nav links | `text-muted`, `hover:text-fg` | `#8f8f99` | the nav's right side |
+| quiet | `text-muted` | `#8f8f99` | asides in parentheses, dates, rail links |
+| quieter | `text-faint` | `#7a7a85` | small labels ("on this page") |
+| nav glass | `bg-wash` | cyan at 9% | the nav bar (this site's tint is cyan: `data-tint="cyan"` on `<html>`) |
+| nav outline | `border-tint-edge` | cyan at 22%, 1px | the nav bar |
+| surface | `bg-neutral-900/95` | `#171717` at 95% | hover cards |
+| outline | `border-neutral-700/50` | `#404040` at 50%, 1px | hover cards |
+
+The page is dark only; `ad.css`'s light tokens stay unused here.
 
 ## Type
 
@@ -61,7 +66,7 @@ CSS can match them. Tailwind v4 moved its palette to oklch, so its `cyan-400` is
 ## The nav
 
 `fixed top-0 w-full z-50` with `pt-3` (12px) above it. The bar is
-`bg-neutral-900/50 backdrop-blur-md rounded-lg border border-neutral-700/50 px-6 py-3`, with
+`bg-wash backdrop-blur-md rounded-lg border border-tint-edge px-6 py-3` (the cyan tint), with
 the name on the left (bold, white) and the links on the right (`gap-3`).
 
 ## The nested-list layout
@@ -80,8 +85,8 @@ the name on the left (bold, white) and the links on the right (`gap-3`).
 
 - Only at `xl` (1280px and up): `fixed right-[3%] top-1/2 -translate-y-1/2 w-36`, `text-sm`.
   Below `xl` it's `hidden`, so phones and tablets never see it.
-- A `text-neutral-500` label, then the top-level sections in page order. Links are
-  `text-neutral-400 hover:text-white`. The current one is `text-cyan-400` and carries
+- A `text-faint` label, then the top-level sections in page order. Links are
+  `text-muted hover:text-fg`. The current one is `text-cyan-400` and carries
   `aria-current="location"`.
 - The current section is the last one whose top is above a line 25% down the viewport. At the
   bottom of the page it's the last section.
@@ -124,7 +129,7 @@ the name on the left (bold, white) and the links on the right (`gap-3`).
 
 ## Using this on another site
 
-To read as part of the same family, a site needs the black page, `#22d3ee` links, the neutral
-greys above, the system font stack and the nav bar's look (the 50% outline, the blur and 8px
-corners). Its layout, type scale and components are its own call. When a site settles a
-pattern worth sharing, add it here.
+Copy `design/ad.css` (and, on Tailwind v4, `design/ad-tailwind.css`) into the site and follow
+`design/README.md`: `class="ad"` and the site's `data-tint` on `<html>`, links in `--ad-link`,
+the greys from the tokens, the nav as `ad-nav`. When a site settles a pattern worth sharing, add
+it to `ad.css` under a name that says what it is, not which site made it.

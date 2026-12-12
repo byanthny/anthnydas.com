@@ -12,7 +12,7 @@ export default function ErrorPage({
   return (
     <div>
       <h1>something went wrong</h1>
-      <p className="text-neutral-400 mt-2">
+      <p className="text-muted mt-2">
         {error.digest ? `error id: ${error.digest}` : 'an unexpected error occurred.'}
       </p>
       <div className="mt-8 flex gap-6">

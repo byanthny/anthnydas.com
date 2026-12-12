@@ -1,0 +1,1009 @@
+/*
+ * ad.css v1: the shared look of Tony's sites.
+ * Source: byanthny/anthnydas.com, design/ad.css. Each site keeps a copy: change it here, then copy it
+ * over (design/README.md). Plain CSS, no build step, nothing loaded from another origin.
+ *
+ * Setup on a site:
+ *   - load this file (and design/ad-tailwind.css after Tailwind v4's import, if the site uses v4)
+ *   - <html class="ad" data-tint="sky">: `ad` turns on the base (page color, font, focus ring),
+ *     data-tint picks the site's tint: cyan (default), sky, purple or shrimp
+ *   - data-theme="auto" follows the device's light or dark setting; "light" forces light. Without it
+ *     the page is dark, the family default.
+ *
+ * The tint colors the nav glass, the focus ring, a selected chip or tab, the main button and feature
+ * cards. Links are always cyan. Components sit in `@layer components`, so a Tailwind utility on the
+ * same element still wins.
+ */
+
+/* ---------- tokens: dark (the default) ---------- */
+:root {
+  color-scheme: dark;
+
+  --ad-ink: #000000; /* the page */
+  --ad-panel: #0e0e11; /* cards, boxes, code */
+  --ad-raised: #16161a; /* a hovered row, a quiet badge, a thumb */
+  --ad-line: #232328; /* the one hairline */
+  --ad-line-strong: #34343b; /* fields, chips, an edge that must read */
+  --ad-fg: #ededed; /* titles, current items: 17.9:1 on ink */
+  --ad-body: #c9c9cf; /* reading text: 12.7:1 */
+  --ad-muted: #8f8f99; /* secondary text: 6.6:1 */
+  --ad-faint: #7a7a85; /* captions, labels: 5.0:1, the quietest that passes */
+  --ad-white: #ffffff; /* a nav brand, a big score */
+
+  --ad-cyan: #22d3ee;
+  --ad-sky: #38bdf8;
+  --ad-purple: #c084fc;
+  --ad-shrimp: #e0915c;
+  --ad-amber: #fbbf24; /* warn, and "second / right" in figures */
+  --ad-good: #4ade80; /* pair with a word, never color alone */
+  --ad-bad: #f87171; /* live, wrong, failed: pair with a word */
+  --ad-on-color: #000000; /* text on a filled tint or status color */
+
+  --ad-link: var(--ad-cyan);
+  --ad-tint: var(--ad-cyan);
+  --ad-wash: color-mix(in oklab, var(--ad-tint) 9%, transparent);
+  --ad-wash-strong: color-mix(in oklab, var(--ad-tint) 14%, transparent);
+  --ad-tint-edge: color-mix(in oklab, var(--ad-tint) 22%, transparent);
+  --ad-tint-line: color-mix(in oklab, var(--ad-tint) 50%, transparent);
+  --ad-shadow-float: 0 20px 48px rgb(0 0 0 / 0.6);
+
+  --ad-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ad-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* type: size / line height */
+  --ad-text-display: 3rem; /* 48 */
+  --ad-lh-display: 3.25rem;
+  --ad-text-title: 1.875rem; /* 30 */
+  --ad-lh-title: 2.25rem;
+  --ad-text-heading: 1.5rem; /* 24 */
+  --ad-lh-heading: 2rem;
+  --ad-text-lead: 1.125rem; /* 18 */
+  --ad-lh-lead: 1.75rem;
+  --ad-text-body: 1rem; /* 16 */
+  --ad-lh-body: 1.5rem;
+  --ad-text-small: 0.875rem; /* 14 */
+  --ad-lh-small: 1.25rem;
+  --ad-text-meta: 0.75rem; /* 12 */
+  --ad-lh-meta: 1rem;
+  --ad-text-label: 0.6875rem; /* 11 */
+  --ad-lh-label: 1rem;
+
+  /* space: 4px steps */
+  --ad-space-1: 4px;
+  --ad-space-2: 8px;
+  --ad-space-3: 12px;
+  --ad-space-4: 16px;
+  --ad-space-5: 20px;
+  --ad-space-6: 24px;
+  --ad-space-8: 32px;
+  --ad-space-12: 48px;
+  --ad-nav-clear: 80px; /* content starts this far down, under the floating nav */
+
+  --ad-radius-xs: 4px; /* chips, badges, keys */
+  --ad-radius-sm: 6px; /* fields, photos */
+  --ad-radius-md: 8px; /* the nav, buttons */
+  --ad-radius-lg: 12px; /* cards, tiles */
+  --ad-radius-xl: 16px; /* feature cards, sheets */
+  --ad-radius-pill: 999px;
+
+  --ad-col-text: 44rem; /* reading pages */
+  --ad-col-journal: 48rem;
+  --ad-col-app: 64rem; /* apps */
+  --ad-gutter: 16px;
+  --ad-nav-pad: 24px; /* nav text inside its outline */
+  --ad-nest: 20px; /* content inside the same edge: one step less than the nav, never level */
+
+  --ad-dur-fast: 150ms;
+  --ad-dur-open: 250ms;
+  --ad-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- site tints ---------- */
+[data-tint="cyan"] {
+  --ad-tint: var(--ad-cyan);
+}
+[data-tint="sky"] {
+  --ad-tint: var(--ad-sky);
+}
+[data-tint="purple"] {
+  --ad-tint: var(--ad-purple);
+}
+[data-tint="shrimp"] {
+  --ad-tint: var(--ad-shrimp);
+}
+/* the washes are worked out from --ad-tint where it is set, so a nested tint (a feature card in the
+   shrimp tint on a sky page) gets its own */
+[data-tint] {
+  --ad-wash: color-mix(in oklab, var(--ad-tint) 9%, transparent);
+  --ad-wash-strong: color-mix(in oklab, var(--ad-tint) 14%, transparent);
+  --ad-tint-edge: color-mix(in oklab, var(--ad-tint) 22%, transparent);
+  --ad-tint-line: color-mix(in oklab, var(--ad-tint) 50%, transparent);
+}
+
+/* ---------- tokens: light (opt in) ----------
+   The same block twice: once forced (data-theme="light"), once for data-theme="auto" on a light device. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ad-ink: #f7f7f8;
+  --ad-panel: #ffffff;
+  --ad-raised: #efeff2;
+  --ad-line: #e4e4e8;
+  --ad-line-strong: #c9c9d1;
+  --ad-fg: #111113;
+  --ad-body: #2e2e34;
+  --ad-muted: #5c5c66;
+  --ad-faint: #6b6b75;
+  --ad-white: #111113;
+  --ad-cyan: #0e7490;
+  --ad-sky: #0369a1;
+  --ad-purple: #7e22ce;
+  --ad-shrimp: #b4531f;
+  --ad-amber: #b45309;
+  --ad-good: #15803d;
+  --ad-bad: #b91c1c;
+  --ad-on-color: #ffffff;
+  --ad-shadow-float: 0 16px 40px rgb(17 17 19 / 0.14);
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    color-scheme: light;
+    --ad-ink: #f7f7f8;
+    --ad-panel: #ffffff;
+    --ad-raised: #efeff2;
+    --ad-line: #e4e4e8;
+    --ad-line-strong: #c9c9d1;
+    --ad-fg: #111113;
+    --ad-body: #2e2e34;
+    --ad-muted: #5c5c66;
+    --ad-faint: #6b6b75;
+    --ad-white: #111113;
+    --ad-cyan: #0e7490;
+    --ad-sky: #0369a1;
+    --ad-purple: #7e22ce;
+    --ad-shrimp: #b4531f;
+    --ad-amber: #b45309;
+    --ad-good: #15803d;
+    --ad-bad: #b91c1c;
+    --ad-on-color: #ffffff;
+    --ad-shadow-float: 0 16px 40px rgb(17 17 19 / 0.14);
+  }
+}
+
+/* ---------- base (only under .ad) ---------- */
+@layer base {
+  .ad {
+    background: var(--ad-ink);
+    color: var(--ad-body);
+    font-family: var(--ad-font);
+    -webkit-font-smoothing: antialiased;
+  }
+  .ad :focus-visible {
+    outline: 2px solid var(--ad-tint);
+    outline-offset: 2px;
+  }
+  .ad ::selection {
+    background: color-mix(in oklab, var(--ad-cyan) 35%, transparent);
+  }
+}
+
+@layer components {
+  /* ---------- text ---------- */
+  .ad-display {
+    font-size: var(--ad-text-display);
+    line-height: var(--ad-lh-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    color: var(--ad-fg);
+  }
+  .ad-title {
+    font-size: var(--ad-text-title);
+    line-height: var(--ad-lh-title);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--ad-fg);
+  }
+  .ad-heading {
+    font-size: var(--ad-text-heading);
+    line-height: var(--ad-lh-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ad-fg);
+  }
+  .ad-lead {
+    font-size: var(--ad-text-lead);
+    line-height: var(--ad-lh-lead);
+    color: var(--ad-body);
+  }
+  .ad-meta {
+    font-size: var(--ad-text-meta);
+    line-height: var(--ad-lh-meta);
+    color: var(--ad-muted);
+  }
+  /* a small label: lowercase words, or .ad-caps for tracked capitals */
+  .ad-label {
+    font-size: var(--ad-text-meta);
+    line-height: var(--ad-lh-meta);
+    font-weight: 500;
+    color: var(--ad-faint);
+  }
+  .ad-caps {
+    font-size: var(--ad-text-label);
+    line-height: var(--ad-lh-label);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ad-faint);
+  }
+  .ad-mono {
+    font-family: var(--ad-mono);
+  }
+  .ad-num {
+    font-variant-numeric: tabular-nums;
+  }
+  .ad-link {
+    color: var(--ad-link);
+    text-underline-offset: 3px;
+  }
+  .ad-link:hover {
+    color: var(--ad-fg);
+  }
+  .ad-quiet {
+    color: var(--ad-muted);
+  }
+  .ad-quiet:hover {
+    color: var(--ad-fg);
+  }
+
+  /* ---------- layout ---------- */
+  /* one column; .ad-col--text, --journal or --app sets its width */
+  .ad-col {
+    max-width: calc(var(--ad-col-app) + 2 * var(--ad-gutter));
+    margin-inline: auto;
+    padding-inline: var(--ad-gutter);
+  }
+  .ad-col--text {
+    max-width: calc(var(--ad-col-text) + 2 * var(--ad-gutter));
+  }
+  .ad-col--journal {
+    max-width: calc(var(--ad-col-journal) + 2 * var(--ad-gutter));
+  }
+  /* content nested under the nav: inside its outline, a little outside its text */
+  .ad-nested {
+    padding-inline: var(--ad-nest);
+  }
+  .ad-under-nav {
+    padding-top: var(--ad-nav-clear);
+  }
+  .ad-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ad-space-3);
+  }
+  .ad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--ad-space-2);
+  }
+
+  /* ---------- nav: the frosted pill ---------- */
+  .ad-navbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding-top: var(--ad-space-3);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  .ad-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ad-space-2);
+    padding: var(--ad-space-2) var(--ad-space-3);
+    border: 1px solid var(--ad-tint-edge);
+    border-radius: var(--ad-radius-md);
+    background: var(--ad-wash);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  @media (min-width: 640px) {
+    .ad-nav {
+      gap: var(--ad-space-3);
+      padding-inline: var(--ad-nav-pad);
+    }
+  }
+  .ad-nav__brand {
+    font-size: var(--ad-text-lead);
+    line-height: var(--ad-lh-lead);
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--ad-white);
+    text-decoration: none;
+  }
+  .ad-nav__links {
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-1);
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ad-nav__link {
+    padding: 6px 8px;
+    border-radius: var(--ad-radius-sm);
+    white-space: nowrap;
+    font-size: var(--ad-text-small);
+    color: var(--ad-muted);
+    text-decoration: none;
+    transition: color var(--ad-dur-fast) var(--ad-ease), background-color var(--ad-dur-fast) var(--ad-ease);
+  }
+  .ad-nav__link:hover {
+    color: var(--ad-fg);
+  }
+  .ad-nav__link[aria-current] {
+    color: var(--ad-fg);
+    background: var(--ad-wash-strong);
+  }
+
+  /* ---------- buttons ---------- */
+  .ad-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ad-space-2);
+    min-height: 40px;
+    padding: 0 var(--ad-space-4);
+    border: 1px solid var(--ad-line-strong);
+    border-radius: var(--ad-radius-md);
+    background: var(--ad-panel);
+    color: var(--ad-fg);
+    font: 500 var(--ad-text-small) / var(--ad-lh-small) var(--ad-font);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--ad-dur-fast) var(--ad-ease), border-color var(--ad-dur-fast) var(--ad-ease),
+      color var(--ad-dur-fast) var(--ad-ease);
+  }
+  .ad-btn:hover {
+    background: var(--ad-raised);
+  }
+  .ad-btn--primary {
+    border-color: transparent;
+    background: var(--ad-tint);
+    color: var(--ad-on-color);
+    font-weight: 600;
+  }
+  .ad-btn--primary:hover {
+    background: color-mix(in oklab, var(--ad-tint) 85%, var(--ad-fg));
+  }
+  /* a plain light button ("play", "send") */
+  .ad-btn--solid {
+    border-color: transparent;
+    background: var(--ad-fg);
+    color: var(--ad-ink);
+    font-weight: 600;
+  }
+  .ad-btn--ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ad-muted);
+  }
+  .ad-btn--ghost:hover {
+    background: transparent;
+    color: var(--ad-fg);
+  }
+  .ad-btn--pill {
+    border-radius: var(--ad-radius-pill);
+  }
+  .ad-btn--icon {
+    width: 40px;
+    padding: 0;
+  }
+  .ad-btn:disabled,
+  .ad-btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ---------- chips, badges, dots, keys ---------- */
+  .ad-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px var(--ad-space-2);
+    border: 1px solid var(--ad-line-strong);
+    border-radius: var(--ad-radius-xs);
+    background: transparent;
+    color: var(--ad-muted);
+    font: var(--ad-text-meta) / var(--ad-lh-meta) var(--ad-font);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .ad-chip:hover {
+    color: var(--ad-fg);
+  }
+  .ad-chip[aria-pressed="true"],
+  .ad-chip[aria-current],
+  .ad-chip.is-on {
+    border-color: var(--ad-tint-line);
+    background: var(--ad-wash-strong);
+    color: var(--ad-fg);
+  }
+  .ad-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 6px;
+    border-radius: var(--ad-radius-xs);
+    background: var(--ad-raised);
+    color: var(--ad-muted);
+    font: 500 var(--ad-text-meta) / var(--ad-lh-meta) var(--ad-font);
+    white-space: nowrap;
+  }
+  .ad-badge--tint {
+    background: var(--ad-wash-strong);
+    color: var(--ad-tint);
+  }
+  .ad-badge--live,
+  .ad-badge--bad {
+    background: color-mix(in oklab, var(--ad-bad) 15%, transparent);
+    color: var(--ad-bad);
+  }
+  .ad-badge--good {
+    background: color-mix(in oklab, var(--ad-good) 15%, transparent);
+    color: var(--ad-good);
+  }
+  .ad-badge--warn {
+    background: color-mix(in oklab, var(--ad-amber) 15%, transparent);
+    color: var(--ad-amber);
+  }
+  .ad-badge--pill {
+    border-radius: var(--ad-radius-pill);
+    padding-inline: var(--ad-space-2);
+  }
+  /* a status in words: "[soon]", "[unfinished]" */
+  .ad-status {
+    font-size: var(--ad-text-meta);
+    color: var(--ad-faint);
+  }
+  /* a color dot: a team, a league, a live game. Set its color with --ad-dot. */
+  .ad-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--ad-radius-pill);
+    background: var(--ad-dot, var(--ad-tint));
+  }
+  .ad-dot--live {
+    --ad-dot: var(--ad-bad);
+    width: 6px;
+    height: 6px;
+  }
+  .ad-kbd {
+    display: inline-block;
+    padding: 0 6px;
+    border: 1px solid var(--ad-line-strong);
+    border-radius: var(--ad-radius-xs);
+    color: var(--ad-faint);
+    font: var(--ad-text-meta) / 1.25rem var(--ad-mono);
+  }
+
+  /* ---------- fields ---------- */
+  .ad-field {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--ad-line-strong);
+    border-radius: var(--ad-radius-md);
+    background: var(--ad-panel);
+    color: var(--ad-fg);
+    /* 16px or more: iOS zooms into a smaller field */
+    font: var(--ad-text-body) / var(--ad-lh-body) var(--ad-font);
+  }
+  .ad-field::placeholder {
+    color: var(--ad-faint);
+  }
+  .ad-field:focus-visible {
+    outline: 2px solid var(--ad-tint);
+    outline-offset: 2px;
+  }
+  textarea.ad-field {
+    resize: vertical;
+  }
+  .ad-field-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--ad-text-small);
+    color: var(--ad-muted);
+  }
+  .ad-hint {
+    font-size: var(--ad-text-meta);
+    line-height: var(--ad-lh-meta);
+    color: var(--ad-faint);
+  }
+  .ad-error {
+    font-size: var(--ad-text-small);
+    color: var(--ad-bad);
+  }
+
+  /* ---------- cards and tiles ---------- */
+  .ad-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ad-space-2);
+    padding: var(--ad-space-4);
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius-lg);
+    background: var(--ad-panel);
+  }
+  .ad-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ad-space-3);
+  }
+  .ad-card__title {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    font-weight: 600;
+    color: var(--ad-fg);
+  }
+  a.ad-card {
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--ad-dur-fast) var(--ad-ease);
+  }
+  a.ad-card:hover {
+    border-color: var(--ad-line-strong);
+  }
+  /* a card that stands out: a live game, the daily pick, a hero. It takes the tint, or its own
+     data-tint ("shrimp" for a daily pick on a sky page). */
+  .ad-card--feature {
+    border-color: var(--ad-tint-edge);
+    border-radius: var(--ad-radius-xl);
+    background: var(--ad-wash);
+  }
+  .ad-card--feature .ad-caps {
+    color: var(--ad-tint);
+  }
+  .ad-card--quiet {
+    background: transparent;
+  }
+  .ad-card--off {
+    opacity: 0.55;
+  }
+  /* a fact: label, value at one baseline, a quiet line */
+  .ad-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--ad-space-3) 14px;
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius-lg);
+    background: var(--ad-panel);
+    min-width: 0;
+  }
+  .ad-tile__label {
+    font-size: var(--ad-text-meta);
+    line-height: var(--ad-lh-meta);
+    color: var(--ad-faint);
+  }
+  .ad-tile__value {
+    font-size: var(--ad-text-heading);
+    line-height: var(--ad-lh-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ad-fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .ad-tile__sub {
+    font-size: var(--ad-text-meta);
+    line-height: var(--ad-lh-meta);
+    color: var(--ad-muted);
+  }
+  .ad-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--ad-space-2);
+  }
+  .ad-callout {
+    padding: var(--ad-space-3) var(--ad-space-4);
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius-lg);
+    background: var(--ad-panel);
+    font-size: var(--ad-text-small);
+    line-height: var(--ad-lh-small);
+    color: var(--ad-body);
+  }
+
+  /* ---------- lists ---------- */
+  /* a row: thumb, title, meta, action. Rows in a card are split by hairlines. */
+  .ad-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: var(--ad-space-2) 0;
+    border-top: 1px solid var(--ad-line);
+    color: inherit;
+    text-decoration: none;
+  }
+  .ad-row:first-child {
+    border-top: 0;
+  }
+  .ad-row__title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--ad-text-small);
+    line-height: var(--ad-lh-small);
+    color: var(--ad-fg);
+  }
+  .ad-row__meta {
+    flex: 1;
+    white-space: nowrap;
+    font-size: var(--ad-text-meta);
+    color: var(--ad-faint);
+  }
+  .ad-row__action {
+    font-size: var(--ad-text-meta);
+    color: var(--ad-muted);
+  }
+  .ad-thumb {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--ad-radius-xs);
+    background: var(--ad-raised);
+    color: var(--ad-muted);
+    font: 11px/20px var(--ad-mono);
+    text-align: center;
+    object-fit: cover;
+  }
+  /* a ranked row: place, name with a line under it, record, note */
+  .ad-rank {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr auto auto;
+    align-items: baseline;
+    gap: var(--ad-space-3);
+    padding: 10px 0;
+    border-top: 1px solid var(--ad-line);
+    font-variant-numeric: tabular-nums;
+  }
+  .ad-rank:first-child {
+    border-top: 0;
+  }
+  /* a dated row: a time column, then what happens */
+  .ad-event {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--ad-space-1) var(--ad-space-3);
+    padding: var(--ad-space-2) 0;
+    border-top: 1px solid var(--ad-line);
+  }
+  .ad-event:first-child {
+    border-top: 0;
+  }
+  .ad-event__time {
+    color: var(--ad-body);
+    font-variant-numeric: tabular-nums;
+  }
+  /* a section break: small label, then a hairline to the edge */
+  .ad-section-head {
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-3);
+    font-size: var(--ad-text-meta);
+    line-height: var(--ad-lh-meta);
+    color: var(--ad-faint);
+    white-space: nowrap;
+  }
+  .ad-section-head::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--ad-line);
+  }
+
+  /* ---------- switching views ---------- */
+  /* boxed tabs (code tabs, segmented choices) */
+  .ad-tabs {
+    display: flex;
+    gap: var(--ad-space-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ad-tab {
+    flex: 0 0 auto;
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: none;
+    color: var(--ad-muted);
+    font: var(--ad-text-small) / var(--ad-lh-small) var(--ad-font);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .ad-tab[aria-selected="true"],
+  .ad-tab[aria-current] {
+    border-color: var(--ad-line-strong);
+    background: var(--ad-panel);
+    color: var(--ad-fg);
+  }
+  /* underlined filters (a league row) */
+  .ad-filters {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--ad-line);
+  }
+  .ad-filter {
+    padding-bottom: var(--ad-space-2);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    color: var(--ad-muted);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .ad-filter[aria-current],
+  .ad-filter[aria-pressed="true"] {
+    border-color: var(--ad-tint);
+    color: var(--ad-white);
+  }
+  /* a fold: <details class="ad-fold"><summary>… + / − */
+  .ad-fold {
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius-lg);
+    background: var(--ad-panel);
+  }
+  .ad-fold > summary {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ad-space-3);
+    padding: var(--ad-space-3) var(--ad-space-4);
+    list-style: none;
+    color: var(--ad-fg);
+    cursor: pointer;
+  }
+  .ad-fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  .ad-fold > summary::after {
+    content: "+";
+    font-family: var(--ad-mono);
+    color: var(--ad-link);
+  }
+  .ad-fold[open] > summary::after {
+    content: "\2212";
+  }
+  .ad-fold > :not(summary) {
+    padding: 0 var(--ad-space-4) var(--ad-space-4);
+  }
+
+  /* ---------- choosing ---------- */
+  /* a big choice button: a quiz answer, a team to pick. aria-pressed marks the pick, data-result
+     marks it right or wrong once known (always with words too). */
+  .ad-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ad-space-2);
+    min-height: 40px;
+    padding: 0 var(--ad-space-4);
+    border: 1px solid var(--ad-line-strong);
+    border-radius: var(--ad-radius-md);
+    background: var(--ad-ink);
+    color: var(--ad-fg);
+    font: var(--ad-text-small) / var(--ad-lh-small) var(--ad-font);
+    cursor: pointer;
+  }
+  .ad-choice[aria-pressed="true"] {
+    border-color: var(--ad-tint);
+    background: var(--ad-wash-strong);
+  }
+  .ad-choice[data-result="right"] {
+    border-color: var(--ad-good);
+    background: color-mix(in oklab, var(--ad-good) 8%, transparent);
+  }
+  .ad-choice[data-result="wrong"] {
+    border-color: var(--ad-bad);
+    background: color-mix(in oklab, var(--ad-bad) 8%, transparent);
+  }
+  /* − value + */
+  .ad-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ad-white);
+  }
+  .ad-stepper > button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--ad-line-strong);
+    border-radius: var(--ad-radius-pill);
+    background: none;
+    color: var(--ad-fg);
+    font: inherit;
+    cursor: pointer;
+  }
+  /* a bar that fills: win odds, progress, a step slider's track. Set the fill with --ad-value (0 to 1). */
+  .ad-progress {
+    position: relative;
+    height: 6px;
+    overflow: hidden;
+    border-radius: var(--ad-radius-pill);
+    background: var(--ad-line-strong);
+  }
+  .ad-progress::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--ad-value, 0) * 100%);
+    border-radius: inherit;
+    background: var(--ad-progress, var(--ad-tint));
+  }
+  /* a span on a track: a season, a range. --ad-from and --ad-to are 0 to 1. */
+  .ad-track {
+    position: relative;
+    height: 10px;
+    border-radius: var(--ad-radius-pill);
+    background: var(--ad-raised);
+  }
+  .ad-span {
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--ad-from, 0) * 100%);
+    width: calc((var(--ad-to, 1) - var(--ad-from, 0)) * 100%);
+    border-radius: inherit;
+    background: var(--ad-dot, var(--ad-tint));
+  }
+
+  /* ---------- code ---------- */
+  .ad-code {
+    overflow: hidden;
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-radius-lg);
+    background: var(--ad-panel);
+  }
+  .ad-code__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ad-space-3);
+    padding: var(--ad-space-2) var(--ad-space-3);
+    border-bottom: 1px solid var(--ad-line);
+    font: var(--ad-text-meta) / var(--ad-lh-meta) var(--ad-mono);
+    color: var(--ad-faint);
+  }
+  .ad-code pre {
+    margin: 0;
+    padding: var(--ad-space-3);
+    overflow-x: auto;
+    font: 0.8125rem / 1.25rem var(--ad-mono);
+    color: var(--ad-body);
+  }
+  .ad-code[data-wrap] pre {
+    white-space: pre-wrap;
+  }
+
+  /* ---------- reading ---------- */
+  .ad-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ad-space-2);
+    font-size: 0.9375rem;
+    color: var(--ad-muted);
+  }
+  .ad-crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ad-crumbs a:hover {
+    color: var(--ad-fg);
+  }
+  /* "on this page": the current link gets aria-current and the accent dot */
+  .ad-toc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ad-space-2);
+    font-size: var(--ad-text-small);
+  }
+  .ad-toc a {
+    display: flex;
+    align-items: center;
+    gap: var(--ad-space-2);
+    color: var(--ad-muted);
+    text-decoration: none;
+  }
+  .ad-toc a:hover,
+  .ad-toc a[aria-current] {
+    color: var(--ad-fg);
+  }
+  .ad-toc a[aria-current]::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--ad-radius-pill);
+    background: var(--ad-link);
+  }
+  .ad-mark {
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--ad-cyan) 25%, transparent);
+    color: var(--ad-fg);
+  }
+
+  /* ---------- phone pieces ---------- */
+  /* the bottom tab bar: links with aria-current on the page you're on */
+  .ad-tabbar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding: var(--ad-space-2) var(--ad-space-1) calc(var(--ad-space-2) + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--ad-line);
+    background: color-mix(in oklab, var(--ad-panel) 90%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .ad-tabbar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ad-space-1);
+    min-height: 44px;
+    justify-content: center;
+    font-size: var(--ad-text-label);
+    color: var(--ad-muted);
+    text-decoration: none;
+  }
+  .ad-tabbar a[aria-current] {
+    color: var(--ad-white);
+  }
+  .ad-tabbar a[aria-current]::before {
+    content: "";
+    width: 20px;
+    height: 3px;
+    border-radius: var(--ad-radius-pill);
+    background: var(--ad-tint);
+  }
+  /* a sheet that rises from the bottom */
+  .ad-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px var(--ad-space-4) calc(var(--ad-space-4) + env(safe-area-inset-bottom, 0px));
+    border: 1px solid var(--ad-line-strong);
+    border-bottom: 0;
+    border-radius: var(--ad-radius-xl) var(--ad-radius-xl) 0 0;
+    background: var(--ad-panel);
+    box-shadow: var(--ad-shadow-float);
+  }
+  .ad-sheet::before {
+    content: "";
+    align-self: center;
+    width: 36px;
+    height: 4px;
+    border-radius: var(--ad-radius-pill);
+    background: var(--ad-line-strong);
+  }
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ad *,
+  .ad *::before,
+  .ad *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
